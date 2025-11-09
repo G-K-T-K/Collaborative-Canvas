@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="toolbar">
+        <div class="tool-group">
+            <label for="color-picker">
+                <input type="color" id="color-picker" value="#FFFFFF"> </label>
+        </div>
+
+        <div class="tool-group tool-group-slider">
+            <label for="stroke-width">Size</label> <input type="range" id="stroke-width" min="1" max="50" value="2">
+            <span id="stroke-value">2</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="tool-group">
+            <button class="tool-button active" id="pen-tool">Pen</button>
+            <button class="tool-button" id="eraser-tool">Eraser</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="tool-group">
+            <button class="tool-button" id="undo-button">Undo</button>
+            <button class="tool-button" id="redo-button">Redo</button>
+            <button class="tool-button" id="clear-button">Clear</button>
+        </div>
+    </div>
+    
+    <canvas id="drawing-canvas"></canvas>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
